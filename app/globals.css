@@ -1,0 +1,673 @@
+/* ── Correct order: font imports FIRST, then Tailwind ───────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   CRISS STORE DESIGN SYSTEM
+   Paleta: Rosa fuerte (brand) + Borgoña oscuro + Champán dorado
+   ============================================================ */
+
+:root {
+  /* ── Brand Pink / Rose ──────────────────────────── */
+  --color-rose-950: #1a0510;
+  /* fondo muy oscuro          */
+  --color-rose-900: #3d0e22;
+  /* fondos oscuros            */
+  --color-rose-800: #6b1a3a;
+  /* bordes / accents oscuros  */
+  --color-rose-700: #9e2756;
+  /* hover states              */
+  --color-rose-600: #b8326a;
+  /* elementos secundarios     */
+  --color-rose-500: #d4528a;
+  /* PRIMARY — color del logo  */
+  --color-rose-400: #e07daa;
+  /* hover del primary         */
+  --color-rose-300: #edaec7;
+  /* tints                     */
+  --color-rose-200: #f7d4e4;
+  /* bordes suaves             */
+  --color-rose-100: #fdf0f6;
+  /* fondos muy claros         */
+  --color-rose-50: #fff5f9;
+  /* fondo base                */
+
+  /* ── Gold / Champán (acento elegante) ──────────── */
+  --color-gold-500: #c8902a;
+  --color-gold-400: #e0a83c;
+  --color-gold-300: #f0c46a;
+  --color-gold-200: #f8dfa0;
+  --color-gold-100: #fdf6e3;
+
+  /* ── Neutros ────────────────────────────────────── */
+  --color-cream: #fffcfd;
+  --color-warm-white: #fff8fb;
+
+  /* ── Typography ─────────────────────────────────── */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* ── Spacing ─────────────────────────────────────── */
+  --section-py: clamp(4rem, 8vw, 8rem);
+
+  /* ── Shadows ─────────────────────────────────────── */
+  --shadow-soft: 0 4px 24px rgba(212, 82, 138, 0.08);
+  --shadow-card: 0 8px 40px rgba(212, 82, 138, 0.12);
+  --shadow-rose: 0 4px 20px rgba(212, 82, 138, 0.28);
+  --shadow-gold: 0 4px 20px rgba(224, 168, 60, 0.25);
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-rose-950);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-gold-300), var(--color-gold-200));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-rose {
+  background: linear-gradient(135deg, var(--color-rose-400), var(--color-rose-300));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--color-rose-500), var(--color-rose-600));
+  color: white;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-rose);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212, 82, 138, 0.42);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: var(--color-rose-500);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-rose-500);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: var(--color-rose-500);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-300));
+  color: var(--color-rose-950);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(224, 168, 60, 0.42);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2rem;
+  background: #25d366;
+  color: white;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: #dc2626;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(212, 82, 138, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px rgba(212, 82, 138, 0.18);
+}
+
+/* ── Forms ────────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-rose-800);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid rgba(212, 82, 138, 0.2);
+  border-radius: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: white;
+  color: var(--color-rose-950);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--color-rose-500);
+  box-shadow: 0 0 0 3px rgba(212, 82, 138, 0.15);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.form-error {
+  font-size: 0.82rem;
+  color: #dc2626;
+  margin-top: 0.2rem;
+}
+
+/* ── Section layouts ──────────────────────────────────────── */
+.section {
+  padding: var(--section-py) 1.5rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  color: var(--color-rose-950);
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  font-size: 1.05rem;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Dividers ─────────────────────────────────────────────── */
+.divider-rose {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-rose-500), var(--color-rose-300));
+  border-radius: 9999px;
+  margin: 1rem auto 0;
+}
+
+.divider-gold {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-gold-400), var(--color-gold-200));
+  border-radius: 9999px;
+  margin: 1rem auto 0;
+}
+
+/* ── Badges ───────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-rose {
+  background: rgba(212, 82, 138, 0.12);
+  color: var(--color-rose-700);
+  border: 1px solid rgba(212, 82, 138, 0.25);
+}
+
+.badge-gold {
+  background: rgba(224, 168, 60, 0.12);
+  color: #8a5c0a;
+  border: 1px solid rgba(224, 168, 60, 0.28);
+}
+
+.badge-emerald {
+  background: rgba(212, 82, 138, 0.08);
+  color: var(--color-rose-700);
+  border: 1px solid rgba(212, 82, 138, 0.18);
+}
+
+.badge-new {
+  background: linear-gradient(135deg, rgba(212, 82, 138, 0.15), rgba(244, 182, 217, 0.2));
+  color: var(--color-rose-700);
+  border: 1px solid rgba(212, 82, 138, 0.3);
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ── Placeholder zones ────────────────────────────────────── */
+.placeholder-zone {
+  border: 2px dashed var(--color-rose-300);
+  border-radius: 1rem;
+  padding: 2.5rem;
+  text-align: center;
+  color: #aaa;
+  background: rgba(212, 82, 138, 0.03);
+  font-size: 0.9rem;
+}
+
+.placeholder-zone span {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Glass morphism ───────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-rose {
+  background: rgba(212, 82, 138, 0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 82, 138, 0.2);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 82, 138, 0.3);
+  border-radius: 9999px;
+}
+
+/* ── Logo circular con sombra rosada elegante ─────────────── */
+.nav-logo {
+  border-radius: 50% !important;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 3px rgba(212, 82, 138, 0.35),
+    0 0 20px rgba(212, 82, 138, 0.55),
+    0 0 42px rgba(212, 82, 138, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  box-shadow:
+    0 0 0 3px rgba(212, 82, 138, 0.5),
+    0 0 28px rgba(212, 82, 138, 0.7),
+    0 0 56px rgba(212, 82, 138, 0.35);
+  transform: scale(1.04);
+}
+
+/* ── Mobile hamburger button ──────────────────────────────── */
+.nav-mobile-btn {
+  display: none;
+  /* hidden on desktop */
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.nav-mobile-btn:hover {
+  background: rgba(212, 82, 138, 0.2);
+}
+
+/* ── Mobile dropdown menu ─────────────────────────────────── */
+/* Always flex-column; visibility controlled by max-height    */
+.nav-mobile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: rgba(26, 5, 16, 0.98);
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  border-top: 1px solid rgba(212, 82, 138, 0.15);
+}
+
+.nav-mobile-menu--open {
+  max-height: 600px;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+/* ── Responsive grid utility classes ──────────────────────── */
+/* Use these className instead of hardcoded inline gridTemplateColumns */
+.grid-2-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.grid-2-cols-tight {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.grid-3-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding: 4rem 1.5rem;
+}
+
+/* ── Tablet breakpoint (≤ 900px) ──────────────────────────── */
+@media (max-width: 900px) {
+
+  .grid-2-cols,
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .grid-3-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Mobile breakpoint (≤ 768px) ──────────────────────────── */
+@media (max-width: 768px) {
+
+  /* ── Navbar ── */
+  .nav-desktop {
+    display: none !important;
+  }
+
+  .nav-mobile-btn {
+    display: block !important;
+  }
+
+  /* nav-mobile-menu visibility is controlled by max-height above */
+
+  .nav-logo {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  /* ── General layout ── */
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    width: 100% !important;
+  }
+
+  .section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    overflow-x: hidden;
+  }
+
+  /* ── Grids → single column ── */
+  .grid-2-cols,
+  .grid-2-cols-tight,
+  .grid-3-cols,
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  /* ── Hero ── */
+  .hero-grid {
+    padding: 2rem 1rem !important;
+    text-align: center;
+  }
+
+  .hero-grid>div:last-child {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* ── Typography ── */
+  .section-header h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    padding: 1.25rem;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary,
+  .btn-secondary,
+  .btn-gold,
+  .btn-whatsapp {
+    font-size: 0.875rem;
+    padding: 0.75rem 1.4rem;
+  }
+
+  /* Full-width buttons inside specific flex containers */
+  .contact-btns .btn-primary,
+  .contact-btns .btn-secondary,
+  .contact-btns .btn-gold,
+  .contact-btns .btn-whatsapp {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── Course section grid fixes ── */
+  .course-features-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* ── Reposteria gallery ── */
+  .bakery-gallery {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .bakery-gallery>div:first-child {
+    grid-column: 1 / -1;
+    /* big photo spans full width */
+    grid-row: auto;
+    min-height: 220px !important;
+  }
+
+  /* ── Contact buttons ── */
+  .contact-btns {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* ── Contact form ── */
+  .contact-form {
+    padding: 1.5rem 1.25rem !important;
+    border-radius: 1rem !important;
+  }
+}
+
+/* ── Small mobile (≤ 480px) ──────────────────────────────── */
+@media (max-width: 480px) {
+  .section-header h2 {
+    font-size: clamp(1.25rem, 7vw, 1.6rem);
+  }
+
+  .container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .grid-2-cols-tight,
+  .course-features-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .bakery-gallery {
+    grid-template-columns: 1fr !important;
+  }
+}
